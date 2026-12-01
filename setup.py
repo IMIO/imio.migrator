@@ -31,7 +31,7 @@ setup(
     download_url="https://pypi.org/project/imio.migrator",
     license="GPL",
     packages=find_packages("src", exclude=["ez_setup"]),
-    python_requires=">=3.10",
+    python_requires=">=3.11",
     package_dir={"": "src"},
     include_package_data=True,
     zip_safe=False,
