@@ -1,7 +1,7 @@
 Changelog
 =========
 
-1.40.1 (unreleased)
+1.40.1 (2026-12-21)
 -------------------
 
 - Added parameter `update_metadata=False` to `Migrator.reindexIndexesFor`,
