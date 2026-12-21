@@ -278,15 +278,22 @@ class Migrator(object):
             return True
         return batch_globally_finished(batch_keys, batch_config)
 
-    def reindexIndexesFor(self, idxs=[], **query):
-        """ Reindex p_idxs on objects of given p_portal_types. """
+    def reindexIndexesFor(self, idxs=[], update_metadata=False, **query):
+        """Reindex p_idxs on objects found by catalog p_query.
+
+        :param idxs: list of indexes to handle
+        :param update_metadata: also reindex metadata
+        :param query: catalog query to get objects to reindex
+        """
         catalog = api.portal.get_tool('portal_catalog')
         brains = catalog(**query)
         pghandler = ZLogHandler(steps=1000)
         len_brains = len(brains)
         pghandler.info(
-            'In reindexIndexesFor, reindexing indexes "{0}" on "{1}" objects ({2})...'.format(
+            'In reindexIndexesFor, reindexing indexes "{0}" (update_metadata={1}) '
+            'on "{2}" objects ({3})...'.format(
                 ', '.join(idxs) or '*',
+                repr(update_metadata),
                 len(brains),
                 str(query)))
         pghandler.init('reindexIndexesFor', len_brains)
@@ -295,7 +302,7 @@ class Migrator(object):
             i += 1
             pghandler.report(i)
             obj = brain.getObject()
-            obj.reindexObject(idxs=idxs)
+            catalog.reindexObject(obj, idxs=idxs, update_metadata=update_metadata)
         pghandler.finish()
         logger.info('Done.')
 

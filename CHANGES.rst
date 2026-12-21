@@ -4,7 +4,9 @@ Changelog
 1.40.1 (unreleased)
 -------------------
 
-- Nothing changed yet.
+- Added parameter `update_metadata=False` to `Migrator.reindexIndexesFor`,
+  passed to `portal_catalog.reindexObject`.
+  [gbastien]
 
 
 1.40.0 (2026-01-15)
