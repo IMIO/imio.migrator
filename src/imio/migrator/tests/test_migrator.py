@@ -332,9 +332,18 @@ class TestMigrator(IntegrationTestCase):
         self.assertEqual(brain.getId, "doc")
         self.assertEqual(brain.Title, "Foo")
         self.assertEqual(brain.Description, "Bar")
+        # by default, only the given indexes are reindexed, not the metadata
         self.migrator.reindexIndexesFor(idxs=["Title"], portal_type=["Document"])
+        self.assertEqual(len(self.catalog(Title="Fred")), 1)
         brain = self.catalog(getId="doc")[0]
         self.assertEqual(brain.getId, "doc")
+        self.assertEqual(brain.Title, "Foo")
+        self.assertEqual(brain.Description, "Bar")
+        # update_metadata=True also updates the metadata
+        self.migrator.reindexIndexesFor(
+            idxs=["Title"], update_metadata=True, portal_type=["Document"]
+        )
+        brain = self.catalog(getId="doc")[0]
         self.assertEqual(brain.Title, "Fred")
         self.assertEqual(brain.Description, "BamBam")
 
