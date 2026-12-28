@@ -1,11 +1,21 @@
 Changelog
 =========
 
-1.40.2 (unreleased)
--------------------
+2.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
-
+- Migrated to Plone 6.2 / Python 3, based on the work started by @laulaz on `plone6.1`.
+  [laulaz, chris-adam]
+- Drop Plone 4 / 5 compatibility
+  [laulaz]
+- Add Plone 6.2 compatibility.
+  [chris-adam]
+- `upgradeAll` no longer keeps the request `profile_id` in its default `omit` list nor in the caller's list.
+  [chris-adam]
+- Dropped support for Plone versions below 6.2.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
 
 1.40.1 (2026-12-21)
 -------------------
